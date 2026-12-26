@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Next phase | RxLogix concept</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; align-content: center; gap: 20px; padding: 24px clamp(20px, 6vw, 96px); box-sizing: border-box; background: #fff; color: #0a0a0a; font: 400 1.125rem/1.6 "Exo 2", "Segoe UI", "Yu Gothic UI", Arial, sans-serif; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -.03em; }
+    p { margin: 0; max-width: 46ch; }
+    a { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 50px; background: #f8820a; color: #0a0a0a; font-weight: 600; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #b4500b; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1 id="t">This page comes in the next phase.</h1>
+  <p id="p">The contest entry covers the home page.</p>
+  <a id="a" href="/">Back to the home page</a>
+  <script>
+    var ja = /\/ja\//.test(location.pathname), base = location.hostname.slice(-10) === '.github.io' ? '/' + location.pathname.split('/')[1] + '/' : '/';
+    document.getElementById('a').href = base + (ja ? 'ja/' : '');
+    if (ja) {
+      document.documentElement.lang = 'ja'; document.title = '次のフェーズ | RxLogix';
+      document.getElementById('t').textContent = 'このページは次のフェーズで公開予定です。';
+      document.getElementById('p').textContent = '今回のコンペ案はトップページのみです。';
+      document.getElementById('a').textContent = 'トップページへ戻る';
+    }
+  </script>
+</body>
+</html>

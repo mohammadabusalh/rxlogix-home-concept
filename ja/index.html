@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RxLogix | 症例・報告・シグナルをつなぐ医薬品安全性テクノロジー</title>
+  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="en" href="https://mohammadabusalh.github.io/rxlogix-home-concept/">
+  <link rel="alternate" hreflang="ja" href="https://mohammadabusalh.github.io/rxlogix-home-concept/ja/">
+  <meta name="description" content="RxLogixは医薬品安全性テクノロジーを提供します。症例、報告、シグナルをひとつのプラットフォームでつなぎます。">
+  <script>
+    // Film layout only when motion is welcome. Everyone else gets the still layout.
+    (function (n, m) {
+      if (!m('(prefers-reduced-motion: reduce)').matches && !(n.connection && n.connection.saveData))
+        document.documentElement.classList.add('film-on');
+    })(navigator, window.matchMedia.bind(window));
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400..700&display=swap&text=%C2%A9%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8E%E3%81%8F%E3%81%90%E3%81%91%E3%81%92%E3%81%93%E3%81%94%E3%81%95%E3%81%97%E3%81%98%E3%81%99%E3%81%9B%E3%81%9D%E3%81%9E%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B2%E3%81%B3%E3%81%B5%E3%81%B6%E3%81%B8%E3%81%B9%E3%81%BB%E3%81%BE%E3%81%BF%E3%82%80%E3%82%81%E3%82%82%E3%82%84%E3%82%86%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%A6%E3%82%A7%E3%82%A8%E3%82%A9%E3%82%AA%E3%82%AB%E3%82%AC%E3%82%AD%E3%82%AF%E3%82%B0%E3%82%B3%E3%82%B5%E3%82%B6%E3%82%B7%E3%82%B8%E3%82%B9%E3%82%BA%E3%82%BB%E3%82%BD%E3%82%BF%E3%83%81%E3%83%83%E3%83%86%E3%83%87%E3%83%88%E3%83%89%E3%83%8A%E3%83%8B%E3%83%8E%E3%83%90%E3%83%91%E3%83%92%E3%83%93%E3%83%95%E3%83%96%E3%83%97%E3%83%99%E3%83%9A%E3%83%9B%E3%83%9D%E3%83%A0%E3%83%A1%E3%83%A2%E3%83%A3%E3%83%A5%E3%83%A7%E3%83%A9%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%8E%E4%B8%AD%E4%B8%BB%E4%BA%88%E4%BA%8B%E4%BA%BA%E4%BB%8A%E4%BB%96%E4%BB%98%E4%BB%B6%E4%BB%BB%E4%BC%81%E4%BC%9A%E4%BD%93%E4%BD%95%E4%BD%9C%E4%BD%BF%E4%BE%8B%E4%BE%9B%E4%BE%A1%E4%BF%9D%E4%BF%A1%E4%BF%AE%E5%80%8B%E5%80%99%E5%81%9C%E5%83%8F%E5%85%83%E5%85%88%E5%85%A5%E5%85%A8%E5%85%AC%E5%85%B1%E5%85%B7%E5%85%B8%E5%86%85%E5%86%8D%E5%87%BA%E5%88%9D%E5%88%A4%E5%88%A5%E5%88%A9%E5%89%8D%E5%89%A4%E5%89%AF%E5%8A%9B%E5%8A%A0%E5%8A%B9%E5%8B%95%E5%8B%99%E5%8B%A4%E5%8C%96%E5%8C%BB%E5%8F%8A%E5%8F%96%E5%8F%97%E5%8F%AF%E5%8F%B7%E5%90%88%E5%90%8C%E5%90%8D%E5%90%A6%E5%91%8A%E5%91%B3%E5%93%81%E5%95%8F%E5%96%B6%E5%99%A8%E5%9B%9E%E5%9B%B2%E5%9B%BD%E5%9C%A8%E5%9F%9F%E5%9F%BA%E5%A0%B1%E5%A0%B4%E5%A3%B0%E5%A4%9A%E5%A4%A7%E5%AD%97%E5%AD%98%E5%AD%A6%E5%AE%89%E5%AE%9A%E5%AE%9F%E5%AE%A2%E5%AE%B3%E5%AE%B9%E5%AF%BE%E5%B0%8E%E5%B0%91%E5%B8%8C%E5%B8%AB%E5%BA%A6%E5%BC%8F%E5%BD%93%E5%BE%8C%E5%BE%93%E5%BF%83%E5%BF%85%E5%BF%9C%E6%80%A7%E6%82%A3%E6%82%AA%E6%83%85%E6%83%B3%E6%84%8F%E6%84%9F%E6%88%90%E6%89%80%E6%89%8B%E6%8A%95%E6%8A%9E%E6%8B%85%E6%8B%92%E6%8B%A0%E6%8B%A1%E6%8C%81%E6%8E%A1%E6%8E%A2%E6%8E%A5%E6%8F%90%E6%90%BA%E6%94%AF%E6%95%A3%E6%95%B0%E6%96%87%E6%96%AD%E6%96%B0%E6%96%B9%E6%97%A5%E6%98%8E%E6%98%A0%E6%99%82%E6%99%AF%E6%9B%B8%E6%9C%80%E6%9C%88%E6%9C%89%E6%9C%8D%E6%9C%9B%E6%9C%9F%E6%9C%AA%E6%9C%AC%E6%9E%9C%E6%9E%B6%E6%9F%BB%E6%A0%B9%E6%A1%88%E6%A4%9C%E6%A5%AD%E6%A6%82%E6%A7%98%E6%A8%AA%E6%A9%9F%E6%AC%A1%E6%AD%A2%E6%AD%A3%E6%AE%8B%E6%AE%BB%E6%B0%8F%E6%B3%95%E6%B5%AE%E6%B6%88%E6%B7%BB%E6%B8%88%E6%BC%94%E7%82%B9%E7%84%A1%E7%85%A7%E7%89%A9%E7%8A%AC%E7%8D%A3%E7%8F%BE%E7%90%86%E7%94%A8%E7%94%B3%E7%94%BB%E7%95%AA%E7%96%B9%E7%97%87%E7%97%9B%E7%99%82%E7%99%BA%E7%99%BB%E7%99%BD%E7%9A%84%E7%9A%86%E7%9B%A3%E7%9B%A4%E7%9B%AE%E7%9D%80%E7%9F%A5%E7%A2%BA%E7%A4%BE%E7%A7%81%E7%A7%92%E7%A7%BB%E7%A9%BA%E7%AD%94%E7%AE%A1%E7%AF%84%E7%B2%92%E7%B2%A7%E7%B4%A2%E7%B5%8C%E7%B5%A1%E7%B5%B1%E7%B6%9A%E8%80%81%E8%80%85%E8%81%B4%E8%83%8C%E8%83%BD%E8%88%88%E8%89%B2%E8%8B%A6%E8%96%AC%E8%A1%86%E8%A2%8B%E8%A3%8F%E8%A3%9C%E8%A3%BD%E8%A6%81%E8%A6%8B%E8%A6%96%E8%A6%9A%E8%A6%A7%E8%A8%80%E8%A8%88%E8%A8%98%E8%A8%AD%E8%A8%B1%E8%A8%B4%E8%A9%95%E8%A9%A6%E8%A9%B0%E8%AA%8D%E8%AA%9E%E8%AA%A4%E8%AA%AC%E8%AA%AD%E8%AA%B2%E8%AA%BF%E8%AB%87%E8%AC%9B%E8%B1%A1%E8%B5%B7%E8%B6%85%E8%B6%B3%E8%B7%A1%E8%BB%A2%E8%BE%BC%E8%BF%BD%E9%80%81%E9%80%8F%E9%80%9A%E9%80%A3%E9%81%8E%E9%81%A9%E9%81%B8%E9%85%8D%E9%8C%B2%E9%96%89%E9%96%8B%E9%96%93%E9%96%A2%E9%99%A3%E9%9B%86%E9%9D%A2%E9%9F%B3%E9%A0%85%E9%A0%98%E9%A0%AD%E9%A0%BC%E9%A1%8C%E9%A3%9B%EF%BC%88%EF%BC%89%EF%BC%9A%EF%BC%9F%EF%BD%9E">
+  <link rel="stylesheet" href="../css/home.css?v=20">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <!-- NAV-01, NAV-02, NAV-03, USA-03, USA-04 -->
+  <header class="header" id="header">
+    <a class="logo" href="./" aria-label="RxLogix ホーム">Rx<span>Logix</span></a>
+
+    <nav class="nav" id="nav" aria-label="メイン">
+      <ul class="menus">
+        <li>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-platform">プラットフォーム</button>
+          <div class="panel" id="m-platform">
+            <p class="panel-intro"><strong>プラットフォーム</strong> 必要な業務から製品を探せます。</p>
+            <div class="groups">
+              <div>
+                <h2>症例を管理する</h2>
+                <ul>
+                  <li><a href="platform/pv-case-management/">PV Case Management</a></li>
+                  <li><a href="platform/pv-triage/">PV Triage</a></li>
+                  <li><a href="platform/pv-gateway/">PV Gateway</a></li>
+                  <li><a href="platform/pv-portal/">PV Portal</a></li>
+                </ul>
+              </div>
+              <div>
+                <h2>報告書を作成する</h2>
+                <ul>
+                  <li><a href="platform/pv-reports/">PV Reports</a></li>
+                  <li><a href="platform/pv-central/">PV Central</a></li>
+                  <li><a href="platform/pv-quality/">PV Quality</a></li>
+                  <li><a href="platform/pv-publisher/">PV Publisher</a></li>
+                  <li><a href="platform/pv-agreements/">PV Agreements</a></li>
+                </ul>
+              </div>
+              <div>
+                <h2>シグナルを検出する</h2>
+                <ul>
+                  <li><a href="platform/pv-signal/">PV Signal</a></li>
+                  <li><a href="platform/pv-risk-manager/">PV Risk Manager</a></li>
+                  <li><a href="platform/pv-analytics/">PV Analytics</a></li>
+                  <li><a href="platform/pv-clinical/">PV Clinical</a></li>
+                </ul>
+              </div>
+              <div>
+                <h2>共有データ</h2>
+                <ul>
+                  <li><a href="platform/pv-datahub/">PV DataHub</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-solutions">ソリューション</button>
+          <div class="panel" id="m-solutions">
+            <p class="panel-intro"><strong>ソリューション</strong> 安全性・医学の対象領域から探せます。</p>
+            <ul class="links">
+              <li><a href="solutions/human-health/">ヒト用医薬品</a></li>
+              <li><a href="solutions/animal-health/">動物用医薬品</a></li>
+              <li><a href="solutions/medical-devices/">医療機器</a></li>
+              <li><a href="solutions/cosmetovigilance/">化粧品の安全性監視</a></li>
+              <li><a href="solutions/product-safety-complaints/">製品安全・苦情対応</a></li>
+              <li><a href="solutions/medical-affairs/">メディカルアフェアーズ</a></li>
+              <li><a href="solutions/medical-inquiries/">医学的問い合わせ</a></li>
+              <li><a href="solutions/medication-errors/">投薬過誤</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-ai">PVOne.AI</button>
+          <div class="panel" id="m-ai">
+            <p class="panel-intro"><strong>PVOne.AI</strong> AIが提案し、チームが判断します。</p>
+            <ul class="links">
+              <li><a href="pvone-ai/">AIの機能</a></li>
+              <li><a href="pvone-ai/agents/">AIエージェント</a></li>
+              <li><a href="pvone-ai/governance/">AIガバナンス</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-interact">最新情報</button>
+          <div class="panel" id="m-interact">
+            <p class="panel-intro"><strong>最新情報</strong> 見て、読んで、チームに会えます。</p>
+            <ul class="links">
+              <li><a href="interact/webinars/">ウェビナー</a></li>
+              <li><a href="interact/case-studies/">導入事例</a></li>
+              <li><a href="interact/events/">イベント</a></li>
+              <li><a href="interact/podcasts/">ポッドキャスト</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-company">会社情報</button>
+          <div class="panel" id="m-company">
+            <p class="panel-intro"><strong>会社情報</strong> 私たちについてと、ご連絡方法。</p>
+            <ul class="links">
+              <li><a href="company/">RxLogixについて</a></li>
+              <li><a href="company/leadership/">経営陣</a></li>
+              <li><a href="company/locations/">拠点</a></li>
+              <li><a href="company/careers/">採用情報</a></li>
+              <li><a href="company/partners/">パートナー</a></li>
+              <li><a href="company/contact/">お問い合わせ</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <div class="tools">
+        <a href="search/">検索</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </div>
+    </nav>
+
+    <a class="btn btn-primary header-demo" href="#demo">デモを申し込む</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="メニュー"><span></span><span></span></button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HOM-01: one medicine, many reports, one clear signal -->
+    <section class="hero" id="hero" aria-label="はじめに">
+      <div class="stage">
+        <div class="film" aria-hidden="true">
+          <img class="standin" id="standin" src="../assets/hero/web/k2-isolated-1280.webp" width="1280" height="720" alt="">
+          <video class="scrub" id="scrub" muted playsinline preload="none" tabindex="-1"></video>
+          <div class="glint" id="glint"></div>
+          <svg class="rings" id="rings" viewBox="-50 -50 100 100"><circle pathLength="1"/><circle pathLength="1"/><circle pathLength="1"/></svg>
+        </div>
+        <!-- HOM-01: the capsule in the hand is the letter i of "medicines". The h1 carries the text; the drawing is hidden from screen readers. -->
+        <div class="opening">
+          <h1 class="sr">皆さまが見いだす薬。その安全を、私たちが支えます。</h1>
+          <p class="line line-1" aria-hidden="true">皆さまが見いだす</p>
+          <div class="word">
+            <picture class="person">
+              <img id="person" src="../assets/hero/web/k1-hand-960.webp" srcset="../assets/hero/web/k1-hand-480.webp 480w, ../assets/hero/web/k1-hand-960.webp 960w" sizes="(min-width: 900px) and (min-aspect-ratio: 1/1) 31vw, 58vw" width="480" height="620" fetchpriority="high" alt="手袋をした手が、オレンジ色の粒が入った透明なカプセルを持っている。">
+            </picture>
+            <svg class="w1" style="fill:url(#flow1) #0a0a0a" viewBox="0 0 1952 820" aria-hidden="true"><g><path d="M686 293Q753 293 788 328Q823 363 823 430V800H676V476Q676 445 664 432Q652 418 622 418Q604 418 588 423Q572 428 551 439Q530 450 500 469L492 387Q540 340 586 316Q633 293 686 293ZM178 306 193 404 208 417V800H60V306ZM378 293Q444 293 478 328Q513 362 513 430V800H371V476Q371 444 358 431Q344 418 316 418Q299 418 282 422Q266 427 244 438Q223 449 192 469L183 387Q232 340 278 316Q324 293 378 293Z"/></g><g><path d="M1130 293Q1255 293 1310 336Q1364 378 1364 462Q1365 530 1330 564Q1295 597 1209 597H933V514H1168Q1202 514 1212 500Q1221 485 1221 459Q1220 424 1200 410Q1181 397 1135 397Q1094 397 1071 408Q1048 419 1039 450Q1030 481 1030 540Q1030 602 1041 636Q1052 669 1078 682Q1105 695 1152 695Q1186 695 1236 692Q1287 690 1338 684L1352 775Q1323 789 1286 797Q1249 805 1210 808Q1171 812 1135 812Q1041 812 984 784Q926 757 900 700Q875 643 875 554Q875 457 901 400Q927 343 983 318Q1039 293 1130 293Z"/></g><g><path d="M1584 293Q1636 293 1684 308Q1733 323 1770 357L1760 425Q1726 415 1699 407Q1672 399 1636 399Q1605 399 1586 410Q1567 421 1558 453Q1549 485 1549 548Q1549 607 1558 638Q1566 668 1584 680Q1603 691 1632 691Q1658 691 1677 686Q1696 680 1715 668Q1734 657 1758 640L1769 713Q1739 755 1691 784Q1643 812 1573 812Q1478 812 1438 744Q1397 676 1397 549Q1397 450 1418 394Q1438 339 1480 316Q1522 293 1584 293ZM1891 100V800H1774L1759 709L1743 698V374L1749 361Q1746 330 1744 298Q1743 267 1743 234V100Z"/></g><defs><linearGradient id="flow1" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="3000" y2="600"><stop offset="0" stop-color="#0a0a0a"/><stop offset="0.3" stop-color="#0a0a0a"/><stop offset="0.5" stop-color="#b4500b"/><stop offset="0.62" stop-color="#e66f00"/><stop offset="0.74" stop-color="#b4500b"/><stop offset="0.94" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="3120 0" dur="8s" begin="indefinite" repeatCount="indefinite"/></linearGradient></defs></svg>
+            <svg class="w2" style="fill:url(#flow2) #0a0a0a" viewBox="0 0 2500 820" aria-hidden="true"><g><path d="M290 293Q317 293 349 296Q381 298 414 304Q446 311 473 323L457 416Q417 415 380 414Q344 413 315 413Q270 413 244 425Q218 437 206 468Q195 498 195 552Q195 607 206 638Q218 669 244 681Q270 693 315 693Q331 693 356 692Q381 691 410 690Q439 688 467 684L481 778Q441 796 390 804Q339 812 289 812Q197 812 142 786Q88 761 64 704Q40 647 40 552Q40 457 64 400Q89 343 144 318Q199 293 290 293Z"/></g><g><path d="M675 306V800H528V306ZM634 88Q678 88 678 133V186Q678 231 634 231H570Q526 231 526 186V133Q526 88 570 88Z"/></g><g><path d="M1099 293Q1239 293 1239 430V800H1091V476Q1091 443 1079 430Q1067 418 1038 418Q1006 418 972 430Q938 443 888 469L881 386Q934 341 990 317Q1045 293 1099 293ZM874 306 891 404 903 417V800H755V306Z"/></g><g><path d="M1545 293Q1670 293 1724 336Q1779 378 1779 462Q1780 530 1745 564Q1710 597 1624 597H1348V514H1583Q1617 514 1626 500Q1636 485 1636 459Q1635 424 1616 410Q1596 397 1550 397Q1509 397 1486 408Q1463 419 1454 450Q1445 481 1445 540Q1445 602 1456 636Q1467 669 1494 682Q1520 695 1567 695Q1601 695 1652 692Q1702 690 1753 684L1767 775Q1738 789 1701 797Q1664 805 1625 808Q1586 812 1550 812Q1456 812 1398 784Q1341 757 1316 700Q1290 643 1290 554Q1290 457 1316 400Q1342 343 1398 318Q1454 293 1545 293Z"/></g><g><path d="M2018 293Q2054 293 2096 296Q2138 298 2178 302Q2218 306 2249 312L2239 404Q2191 403 2142 402Q2094 402 2048 402Q2009 401 1988 403Q1967 405 1958 412Q1950 420 1950 439Q1950 461 1965 468Q1980 476 2015 485L2144 516Q2206 532 2236 564Q2266 595 2266 658Q2266 720 2243 753Q2220 786 2170 798Q2120 811 2041 811Q2010 811 1949 808Q1888 805 1815 793L1825 701Q1843 702 1871 702Q1899 703 1932 703Q1965 703 1998 703Q2049 703 2076 700Q2103 698 2113 689Q2123 680 2123 662Q2123 640 2106 632Q2089 624 2052 615L1927 584Q1880 571 1854 551Q1828 531 1818 502Q1807 473 1807 433Q1807 382 1828 352Q1848 321 1894 307Q1941 293 2018 293Z"/></g><g><path d="M2397 648Q2426 648 2438 660Q2449 671 2449 700V748Q2449 777 2438 788Q2426 800 2397 800H2359Q2330 800 2318 788Q2307 777 2307 748V700Q2307 671 2318 660Q2330 648 2359 648Z"/></g><defs><linearGradient id="flow2" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="-2304" y1="0" x2="696" y2="600"><stop offset="0" stop-color="#0a0a0a"/><stop offset="0.3" stop-color="#0a0a0a"/><stop offset="0.5" stop-color="#b4500b"/><stop offset="0.62" stop-color="#e66f00"/><stop offset="0.74" stop-color="#b4500b"/><stop offset="0.94" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="3120 0" dur="8s" begin="indefinite" repeatCount="indefinite"/></linearGradient></defs></svg>
+          </div>
+          <p class="line line-2" aria-hidden="true">その安全を、支える。</p>
+          <p class="lede">症例、報告、シグナルをひとつにつなぐプラットフォーム。</p>
+          <div class="actions" id="copy">
+            <a class="btn btn-primary" href="#products">プラットフォームを見る</a>
+            <button class="btn btn-quiet" id="watch" type="button" aria-haspopup="dialog"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>映像を見る</button>
+          </div>
+        </div>
+
+        <canvas class="pellets" id="pellets" aria-hidden="true"></canvas>
+
+        <ol class="beats">
+          <li class="beat" data-from="0.27" data-to="0.42" data-type="rise">
+            <img src="../assets/hero/web/k3-closeup-sq.webp" width="720" height="720" loading="lazy" alt="オレンジ色の粒が詰まったカプセルの拡大。">
+            <p>ひとつの 薬。</p>
+          </li>
+          <li class="beat" data-from="0.51" data-to="0.67" data-type="scatter">
+            <img src="../assets/hero/web/k4-open-sq.webp" width="720" height="720" loading="lazy" alt="カプセルが開き、粒が飛び散る。">
+            <p>多くの 報告。</p>
+          </li>
+          <li class="beat" data-from="0.80" data-to="2" data-type="focus">
+            <img src="../assets/hero/web/k5-signal-sq.webp" width="720" height="720" loading="lazy" alt="粒がひとつに集まる。">
+            <p>ひとつの<br>シグナル。</p>
+          </li>
+        </ol>
+        <div class="landing" id="landing">
+          <p>RxLogixがどうつなぐのか、ご覧ください。</p>
+          <a class="btn btn-primary" href="#demo">デモを申し込む</a>
+        </div>
+
+        <a class="skip-film" id="skipFilm" href="#platform-numbers">映像をスキップ</a>
+      </div>
+    </section>
+
+    <!-- HOM-03, USA-02: one panel is open at a time and shows what its number counts -->
+    <section class="numbers" id="platform-numbers" tabindex="-1" aria-label="数字で見るプラットフォーム">
+      <ul class="leaves">
+        <li class="leaf l3 open"><div class="skin">
+          <a class="key" href="#products"><b>3</b> <strong>主要製品</strong><span class="title" aria-hidden="true">主要製品</span></a>
+          <div class="inside"><div><ul class="big"><li><a href="platform/pv-case-management/">PV Case Management</a></li><li><a href="platform/pv-reports/">PV Reports</a></li><li><a href="platform/pv-signal/">PV Signal</a></li></ul></div></div>
+        </div></li>
+        <li class="leaf l14"><div class="skin">
+          <a class="key" href="#modules"><b>14</b> <strong>連携モジュール</strong><span class="title" aria-hidden="true">連携モジュール</span></a>
+          <div class="inside"><div><ul class="two"><li><a href="platform/pv-case-management/">PV Case Management</a></li><li><a href="platform/pv-triage/">PV Triage</a></li><li><a href="platform/pv-gateway/">PV Gateway</a></li><li><a href="platform/pv-portal/">PV Portal</a></li><li><a href="platform/pv-reports/">PV Reports</a></li><li><a href="platform/pv-central/">PV Central</a></li><li><a href="platform/pv-quality/">PV Quality</a></li><li><a href="platform/pv-publisher/">PV Publisher</a></li><li><a href="platform/pv-agreements/">PV Agreements</a></li><li><a href="platform/pv-signal/">PV Signal</a></li><li><a href="platform/pv-risk-manager/">PV Risk Manager</a></li><li><a href="platform/pv-analytics/">PV Analytics</a></li><li><a href="platform/pv-clinical/">PV Clinical</a></li><li><a href="platform/pv-datahub/">PV DataHub</a></li></ul></div></div>
+        </div></li>
+        <li class="leaf l8"><div class="skin">
+          <img src="../assets/home/web/portrait-900.webp" srcset="../assets/home/web/portrait-480.webp 480w, ../assets/home/web/portrait-900.webp 900w" sizes="(min-width: 1180px) 24vw, 1px" width="900" height="1200" loading="lazy" alt="">
+          <a class="key" href="#domains"><b>8</b> <strong>対象領域</strong><span class="title" aria-hidden="true">対象領域</span></a>
+          <div class="inside"><div><ul class=""><li><a href="solutions/human-health/">ヒト用医薬品</a></li><li><a href="solutions/animal-health/">動物用医薬品</a></li><li><a href="solutions/medical-devices/">医療機器</a></li><li><a href="solutions/cosmetovigilance/">化粧品の安全性監視</a></li><li><a href="solutions/product-safety-complaints/">製品安全・苦情対応</a></li><li><a href="solutions/medical-affairs/">メディカルアフェアーズ</a></li><li><a href="solutions/medical-inquiries/">医学的問い合わせ</a></li><li><a href="solutions/medication-errors/">投薬過誤</a></li></ul></div></div>
+        </div></li>
+        <li class="leaf l1"><div class="skin">
+          <a class="key" href="#ai"><b>1</b> <strong>AI基盤</strong><span class="title" aria-hidden="true">AI基盤</span></a>
+          <div class="inside"><div><p>3つの製品すべてを支えるPVOne.AI</p></div></div>
+        </div></li>
+      </ul>
+    </section>
+
+    <!-- HOM-04, USA-01: the task comes first, the product second -->
+    <section class="work" id="products" aria-labelledby="workTitle">
+      <h2 id="workTitle">何をしたいですか？</h2>
+      <ul class="tasks" id="tasks">
+        <li>
+          <div class="sheet" role="img" aria-label="症例0417、2回目の服用後の浮動性めまい。投与日が未記入のため追加調査中で、評価はまだです。"><p class="over">症例 0417</p><p class="head">2回目の服用後の浮動性めまい</p><div class="facts"><p><span>医薬品</span><b>医薬品A</b></p><p><span>報告者</span><b>薬剤師</b></p><p><span>投与日</span><b class="gap">未記入</b></p></div><div class="stages"><span class="done">受付</span><span class="done">追加調査</span><span>評価済み</span></div></div>
+          <h3><a href="platform/pv-case-management/">症例を管理する <span class="product">PV Case Management</span></a></h3>
+          <p class="benefit">受付から不足情報の確認、評価まで、症例ごとに追跡できます。</p>
+        </li>
+        <li>
+          <div class="sheet" role="img" aria-label="1月から6月の定期集計。医薬品A、81症例。浮動性めまい34、頭痛21、悪心17、発疹9。症例0417は34例のうちの1例です。"><p class="over">定期集計 1月～6月</p><p class="head">医薬品A 81症例</p><div class="bars"><p class="me"><span>浮動性めまい</span><i style="width:100.0%"></i><span>34</span></p><p><span>頭痛</span><i style="width:61.8%"></i><span>21</span></p><p><span>悪心</span><i style="width:50.0%"></i><span>17</span></p><p><span>発疹</span><i style="width:26.5%"></i><span>9</span></p></div><p class="foot">症例0417は、この34例のうちの1例です。</p></div>
+          <h3><a href="platform/pv-reports/">報告書を作成する <span class="product">PV Reports</span></a></h3>
+          <p class="benefit">同じ症例から、定期集計にも個別の照会への回答にも対応できます。</p>
+        </li>
+        <li>
+          <div class="sheet" role="img" aria-label="医薬品Aの浮動性めまいの報告は4月まで想定範囲内で、5月と6月に範囲を超えます。症例0417は6月です。シグナルの可能性、裏付けとなる21症例。"><p class="over">医薬品A 浮動性めまい 月別報告数</p><p class="head">シグナルの可能性</p><svg viewBox="0 0 450 184" aria-hidden="true"><rect y="118" width="450" height="32"/><text x="4" y="108">想定範囲</text><polyline pathLength="1" points="24,139 104,139 184,128 264,139 344,84 424,29"/><circle cx="24" cy="139" r="5"/><circle cx="104" cy="139" r="5"/><circle cx="184" cy="128" r="5"/><circle cx="264" cy="139" r="5"/><circle cx="344" cy="84" r="9" class="up"/><circle cx="424" cy="29" r="9" class="up"/><text class="me" x="404" y="35" text-anchor="end">症例 0417</text><text x="24" y="178" text-anchor="middle">1月</text><text x="104" y="178" text-anchor="middle">2月</text><text x="184" y="178" text-anchor="middle">3月</text><text x="264" y="178" text-anchor="middle">4月</text><text x="344" y="178" text-anchor="middle">5月</text><text x="424" y="178" text-anchor="middle">6月</text></svg><p class="foot">裏付けとなる21症例を評価できます。</p></div>
+          <h3><a href="platform/pv-signal/">シグナルを検出する <span class="product">PV Signal</span></a></h3>
+          <p class="benefit">関連する報告と、その根拠となる症例をまとめて確認できます。</p>
+        </li>
+      </ul>
+      <p class="note">架空のデータです。症例0417は3つすべてに登場します。</p>
+
+      <details class="modules" id="modules">
+        <summary>全14モジュール</summary>
+        <div class="groups">
+          <div><h3>症例を管理する</h3><ul>
+            <li><a href="platform/pv-case-management/">PV Case Management</a></li><li><a href="platform/pv-triage/">PV Triage</a></li><li><a href="platform/pv-gateway/">PV Gateway</a></li><li><a href="platform/pv-portal/">PV Portal</a></li></ul></div>
+          <div><h3>報告書を作成する</h3><ul>
+            <li><a href="platform/pv-reports/">PV Reports</a></li><li><a href="platform/pv-central/">PV Central</a></li><li><a href="platform/pv-quality/">PV Quality</a></li><li><a href="platform/pv-publisher/">PV Publisher</a></li><li><a href="platform/pv-agreements/">PV Agreements</a></li></ul></div>
+          <div><h3>シグナルを検出する</h3><ul>
+            <li><a href="platform/pv-signal/">PV Signal</a></li><li><a href="platform/pv-risk-manager/">PV Risk Manager</a></li><li><a href="platform/pv-analytics/">PV Analytics</a></li><li><a href="platform/pv-clinical/">PV Clinical</a></li></ul></div>
+          <div><h3>共有データ</h3><ul>
+            <li><a href="platform/pv-datahub/">PV DataHub</a></li></ul></div>
+        </div>
+        <p><a class="more" href="platform/">プラットフォームの概要を見る</a></p>
+      </details>
+    </section>
+
+    <!-- HOM-05 -->
+    <section class="domains" id="domains" aria-labelledby="domainsTitle">
+      <div class="domains-head">
+        <h2 id="domainsTitle">対象領域から探す</h2>
+        <p>安全性と医学の8領域。それぞれに具体例と、最初に見るべき製品があります。</p>
+      </div>
+      <div class="domain-body">
+      <img class="domain-photo" src="../assets/home/web/vet-1024.webp" srcset="../assets/home/web/vet-640.webp 640w, ../assets/home/web/vet-1024.webp 1024w" sizes="(min-width: 1100px) 20vw, (min-width: 700px) 36vw, 92vw" width="1024" height="1536" loading="lazy" alt="獣医師が老犬のあごに手を添えている">
+      <ul class="domain-grid">
+        <li><a href="solutions/human-health/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 43c0-10 7-16 16-16s16 6 16 16"/><circle class="dot" cx="24" cy="14" r="8"/></svg>ヒト用医薬品</a></li>
+        <li><a href="solutions/animal-health/"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="9" cy="21" rx="4" ry="5.5"/><ellipse cx="18.5" cy="11" rx="4" ry="6"/><ellipse cx="29.5" cy="11" rx="4" ry="6"/><ellipse cx="39" cy="21" rx="4" ry="5.5"/><circle class="dot" cx="24" cy="33" r="9"/></svg>動物用医薬品</a></li>
+        <li><a href="solutions/medical-devices/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="28" rx="4"/><path d="M10 24h7l4-9 6 15 3-6h3M17 43h14"/><circle class="dot" cx="36.5" cy="24" r="3.5"/></svg>医療機器</a></li>
+        <li><a href="solutions/cosmetovigilance/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="9" rx="2"/><path d="M8 16h32v20a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/><circle class="dot" cx="24" cy="29" r="6"/></svg>化粧品の安全性監視</a></li>
+        <li><a href="solutions/product-safety-complaints/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 24l17 7 17-7M7 24v13l17 7 17-7V24M24 31v13M7 24l6-5M41 24l-6-5"/><circle class="dot" cx="24" cy="12" r="6.5"/></svg>製品安全・苦情対応</a></li>
+        <li><a href="solutions/medical-affairs/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41c-4-4-10-5-19-5V17c9 0 15 1 19 5 4-4 10-5 19-5v19c-9 0-15 1-19 5zM24 22v19"/><circle class="dot" cx="24" cy="9.5" r="5"/></svg>メディカルアフェアーズ</a></li>
+        <li><a href="solutions/medical-inquiries/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v26H25l-10 9v-9H6z"/><path d="M19 17a5 5 0 1 1 7 4.6c-1.5.7-2 1.4-2 2.7"/><circle class="dot" cx="24" cy="29" r="2.6"/></svg>医学的問い合わせ</a></li>
+        <li><a href="solutions/medication-errors/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="0" y="17" width="36" height="15" rx="7.5" transform="rotate(-45 18 24.5) translate(-1 4)"/><path d="M13.5 20.500l10.6 10.6"/><circle class="dot" cx="38" cy="37" r="5.5"/></svg>投薬過誤</a></li>
+      </ul>
+      </div>
+    </section>
+
+    <!-- HOM-06 -->
+    <section class="ai" id="ai" aria-labelledby="aiTitle">
+      <div class="band" id="band">
+        <img src="../assets/home/web/hand-900.webp" srcset="../assets/home/web/hand-900.webp 900w, ../assets/home/web/hand-1536.webp 1536w" sizes="(min-width: 700px) 42vw, 100vw" width="1536" height="1024" loading="lazy" alt="無数のオレンジ色の粒から、手が一粒をつまみ上げる">
+        <h2 id="aiTitle">AIは提案。<span>判断するのは、人。</span></h2>
+      </div>
+      <figure class="case" id="case">
+        <blockquote>「2回目の服用から2時間ほどで<mark>ふらふら</mark>して、横になりました。」</blockquote>
+        <div class="verdicts">
+          <div class="suggested">
+            <h3>AIの提案</h3>
+            <p class="term"><s>回転性めまい</s></p>
+            <p>有害事象用語の候補、信頼度0.71。まだ何も保存されていません。</p>
+          </div>
+          <div class="decided">
+            <h3>評価者の判断</h3>
+            <p class="term">浮動性めまい</p>
+            <p>修正：ふらつきの訴えはありますが、回転する感覚への言及はありません。元の提案も記録に残ります。</p>
+          </div>
+        </div>
+        <figcaption>架空の例です。実在の患者や症例ではありません。</figcaption>
+      </figure>
+      <p><a class="more" href="pvone-ai/">この例をPVOne.AIで見る</a></p>
+    </section>
+
+    <!-- HOM-07 to HOM-09: stay hidden until ../js/home-content.js holds an approved, current record -->
+    <section class="gated" id="value" data-gate="value" aria-labelledby="valueTitle" hidden><h2 id="valueTitle">導入の効果</h2><ul></ul></section>
+    <section class="gated" id="trust" data-gate="trust" aria-labelledby="trustTitle" hidden><h2 id="trustTitle">RxLogixを選ぶ企業</h2><ul></ul><p><a class="more" href="trust-center/">トラストセンターを見る</a></p></section>
+    <section class="gated" id="stories" data-gate="stories" aria-labelledby="storiesTitle" hidden><h2 id="storiesTitle">お客様の成果</h2><ul></ul></section>
+
+    <!-- HOM-10, USA-07 -->
+    <section class="interact" id="interact" aria-labelledby="interactTitle">
+      <img class="talk" id="talk" src="../assets/home/web/talk-1024.webp" srcset="../assets/home/web/talk-640.webp 640w, ../assets/home/web/talk-1024.webp 1024w" sizes="(min-width: 900px) 360px, 92vw" width="1024" height="1024" loading="lazy" alt="講演者が少人数の聴衆に説明している">
+      <div class="interact-list">
+      <h2 id="interactTitle">見る、読む、会う</h2>
+      <div class="gated inline" data-gate="news" hidden><h3>新着情報</h3><ul></ul></div>
+      <ul class="rows">
+        <li><a href="interact/webinars/"><strong>ウェビナー</strong><span>ライブ配信と録画</span></a></li>
+        <li><a href="interact/case-studies/"><strong>導入事例</strong><span>ひとつの課題、ひとつの成果、ひとつの出典</span></a></li>
+        <li><a href="interact/events/"><strong>イベント</strong><span>チームに会える場所</span></a></li>
+        <li><a href="interact/podcasts/"><strong>ポッドキャスト</strong><span>対談、文字起こし付き</span></a></li>
+      </ul>
+      </div>
+    </section>
+
+    <!-- HOM-11, DEM-01 to DEM-04 -->
+    <section class="demo" id="demo" aria-labelledby="demoTitle">
+      <div class="ask" id="ask">
+        <h2 id="demoTitle">デモを申し込む</h2>
+        <!-- data-endpoint: URL that stores the request and answers {"reference": "..."} -->
+        <form id="demoForm" method="post" data-endpoint="" novalidate>
+          <div class="say">
+            <span class="bit"><span class="slot" style="--w:5.6em"><input id="f-organization" name="organization" type="text" autocomplete="organization" required aria-describedby="e-organization"><label for="f-organization">会社名</label><span class="err" id="e-organization"></span></span>の</span>
+            <span class="bit"><span class="slot" style="--w:5.2em"><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><label for="f-name">氏名</label><span class="err" id="e-name"></span></span>です。</span>
+            <span class="bit"><span class="slot" style="--w:4em"><input id="f-country" name="country" type="text" autocomplete="country-name" required aria-describedby="e-country"><label for="f-country">国</label><span class="err" id="e-country"></span></span>から、</span>
+            <span class="bit"><span class="slot" style="--w:4em"><select id="f-product" name="product"><option value="">最適な製品</option><option>PV Case Management</option><option>PV Reports</option><option>PV Signal</option><option>PVOne.AI</option><option value="another module">その他のモジュール</option></select><label for="f-product">ご興味のある製品（任意）</label></span>のデモを希望します。</span>
+            <span class="bit">連絡先は<span class="slot" style="--w:7.6em"><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><label for="f-email">勤務先のメールアドレス</label><span class="err" id="e-email"></span></span><span class="end">です。</span></span>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent"><span>RxLogixからのお知らせを受け取る（任意、いつでも停止できます）</span></label>
+          <div class="send">
+            <button class="btn" id="demoSend" type="submit">デモを申し込む</button>
+            <p><a href="privacy/">プライバシー通知</a>をご確認ください。患者や症例の情報は記入しないでください。</p>
+          </div>
+          <p class="form-status" id="demoStatus" role="status"></p>
+        </form>
+        <div class="receipt" id="receipt" tabindex="-1" hidden>
+          <h3>お申し込みを受け付けました</h3>
+          <p>受付番号は<strong id="receiptRef"></strong>です。ご記入のメールアドレスへ担当者がご連絡します。</p>
+          <p><a href="#main">ページの先頭へ</a></p>
+        </div>
+      </div>
+      <p class="safety">副作用や製品の問題のご報告は、このフォームではなく<a href="safety-reporting/">安全性情報の報告</a>をご利用ください。</p>
+    </section>
+  </main>
+
+  <!-- NAV-05 -->
+  <footer class="footer">
+    <a class="logo" href="./" aria-label="RxLogix ホーム">Rx<span>Logix</span></a>
+    <ul>
+      <li><a href="company/contact/">お問い合わせ</a></li>
+      <li><a href="company/careers/">採用情報</a></li>
+      <li><a href="trust-center/">トラストセンター</a></li>
+      <li><a href="privacy/">プライバシー</a></li>
+      <li><button type="button" id="cookieOpen" aria-haspopup="dialog">Cookieの設定</button></li>
+      <li><a href="safety-reporting/">安全性情報の報告</a></li>
+    </ul>
+    <p>© <span id="year">2026</span> RxLogix</p>
+    <p class="concept">コンペ用のデザイン案です。RxLogixの公式サイトではありません。</p>
+  </footer>
+
+  <!-- links to pages that are not built yet say so here (js/sections.js) -->
+  <div class="soon" id="soon" role="status"></div>
+
+  <!-- UTI-03 -->
+  <dialog class="player cookies" id="cookies" aria-labelledby="cookiesTitle">
+    <h2 id="cookiesTitle">Cookieの設定</h2>
+    <p>このページは任意のCookieを使用していません。今後アクセス統計を導入する場合は、ここでの選択に従います。</p>
+    <p id="cookieState" role="status"></p>
+    <div class="actions">
+      <button class="btn btn-quiet" type="button" data-cookie="denied">統計を拒否</button>
+      <button class="btn btn-quiet" type="button" data-cookie="granted">統計を許可</button>
+      <button class="btn btn-quiet" type="button" data-cookie="">閉じる</button>
+    </div>
+  </dialog>
+
+  <!-- HOM-02 -->
+  <dialog class="player" id="player" aria-labelledby="playerTitle">
+    <div class="player-head">
+      <h2 id="playerTitle">ひとつの薬、多くの報告、ひとつのシグナル</h2>
+      <button class="btn btn-quiet" id="closePlayer" type="button">閉じる</button>
+    </div>
+    <video id="filmPlayer" controls playsinline preload="none" poster="../assets/hero/web/k3-closeup-1280.webp" width="1600" height="900" aria-label="コンセプト映像">
+      <track kind="captions" srclang="ja" label="日本語" src="../assets/hero/web/film.ja.vtt" default>
+    </video>
+    <p class="player-error" id="playerError" role="status" hidden>映像を読み込めませんでした。下の説明文で同じ内容をご覧いただけます。</p>
+    <p class="player-note">この提案のためのコンセプト映像です。15秒、音声なし。</p>
+    <h3>映像の説明</h3>
+    <p>白い背景の前で、オレンジ色の粒が入った透明なカプセルがゆっくり回ります。<em>ひとつの薬。</em>カプセルが開き、粒が飛び散ります。<em>多くの報告。</em>空になった殻が画面から消え、粒がひとつに集まります。<em>ひとつのシグナル。</em></p>
+  </dialog>
+
+  <script src="../js/home.js?v=20" defer></script>
+  <script src="../js/home-content.js?v=20" defer></script>
+  <script src="../js/sections.js?v=20" defer></script>
+</body>
+</html>
